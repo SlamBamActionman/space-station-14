@@ -94,6 +94,12 @@
               amount: 1
               doAfter: 1
 
+        - to: TableXeno
+          steps:
+          - material: Chitin
+            amount: 1
+            doAfter: 1
+
 
     - node: CounterWoodFrame
       entity: CounterWoodFrame

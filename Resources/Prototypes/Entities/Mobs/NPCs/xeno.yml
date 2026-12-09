@@ -2,7 +2,7 @@
 - type: entity
   name: burrower
   id: MobXeno
-  parent: [ SimpleSpaceMobBase, MobNightVision, BaseMobDestructible ]
+  parent: [ SimpleSpaceMobBase, MobNightVision, BaseSlicingRefinableButchering, BaseMobDestructible ]
   description: They mostly come at night. Mostly.
   components:
   - type: Insulated
@@ -93,6 +93,12 @@
     spawned:
     - id: FoodMeatXeno
       amount: 5
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatXeno
+      amount: 2
+    - id: MaterialChitin1
+      amount: 3
   - type: GhostRole
     allowMovement: true
     allowSpeech: true
@@ -467,7 +473,7 @@
 - type: entity
   name: '"Dale"'
   description: A praetorian left over from the station's initial security sweep. Has a pair of bloodied dog tags engraved with the name "Pvt. Dale" stuck in its maw.
-  parent: [SimpleSpaceMobBase, BaseMobDestructible]
+  parent: [SimpleSpaceMobBase, BaseSlicingRefinableButchering, BaseMobDestructible]
   id: MobXenoLonePraetorianNoGhost
   components:
   - type: Insulated
@@ -524,6 +530,12 @@
   - type: Butcherable
     spawned:
     - id: FoodMeatXeno
+      amount: 5
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatXeno
+      amount: 2
+    - id: MaterialChitin1
       amount: 5
   - type: TypingIndicator
     proto: alien

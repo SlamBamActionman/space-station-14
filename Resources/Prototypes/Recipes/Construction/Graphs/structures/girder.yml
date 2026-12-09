@@ -122,6 +122,17 @@
               amount: 2
               doAfter: 2
 
+        - to: wallChitin
+          completed:
+          - !type:SnapToGrid
+            southRotation: true
+          conditions:
+          - !type:EntityAnchored {}
+          steps:
+          - material: Chitin
+            amount: 2
+            doAfter: 2
+
     - node: wall
       entity: WallSolid
       edges:
@@ -241,6 +252,17 @@
             - material: Plasteel
               amount: 2
               doAfter: 1
+
+        - to: reinforcedWallChitin
+          completed:
+          - !type:SnapToGrid
+            southRotation: true
+          conditions:
+          - !type:EntityAnchored { }
+          steps:
+          - material: Chitin
+            amount: 2
+            doAfter: 1
 
         - to: shuttleWall
           completed:

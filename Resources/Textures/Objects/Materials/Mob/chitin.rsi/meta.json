@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "chitin and chitin-inhands by SlamBamActionman (Github)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "chitin"
+    },
+    {
+      "name": "chitin_2"
+    },
+    {
+      "name": "chitin_3"
+    },
+    {
+      "name": "chitin-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "chitin-inhand-right",
+      "directions": 4
+    }
+  ]
+}
