@@ -357,7 +357,7 @@ public abstract partial class SharedCuffableSystem : EntitySystem
 
         foreach (var cuffsEnt in destroyableCuffs)
         {
-            Uncuff(ent.AsNullable(), null, cuffsEnt.AsNullable());
+            Uncuff(ent.AsNullable(), args.Origin, cuffsEnt.AsNullable(), false);
         }
 
         _popup.PopupEntity(Loc.GetString("handcuff-component-cuffs-broke"), ent, PopupType.MediumCaution);
@@ -374,7 +374,7 @@ public abstract partial class SharedCuffableSystem : EntitySystem
 
             if (handcuff.BreakOnDamageThreshold != null)
             {
-                Uncuff(ent.AsNullable(), null, (cuffsEnt, handcuff));
+                Uncuff(ent.AsNullable(), args.Attacker, (cuffsEnt, handcuff), false);
                 foundDestroyedCuffs = true;
             }
         }
@@ -770,7 +770,7 @@ public abstract partial class SharedCuffableSystem : EntitySystem
     /// <param name="user">The user who is uncuffing the target.</param>
     /// <param name="cuffsToRemove">The cuffs that are being removed from the target.</param>
     [PublicAPI]
-    public void Uncuff(Entity<CuffableComponent?> target, EntityUid? user, Entity<HandcuffComponent?> cuffsToRemove)
+    public void Uncuff(Entity<CuffableComponent?> target, EntityUid? user, Entity<HandcuffComponent?> cuffsToRemove, bool disarm = true)
     {
         if (!Resolve(target, ref target.Comp) || !Resolve(cuffsToRemove, ref cuffsToRemove.Comp))
             return;
@@ -794,13 +794,9 @@ public abstract partial class SharedCuffableSystem : EntitySystem
 
         if (cuffsToRemove.Comp.BreakOnRemove)
         {
-            // Interacting with the client-side spawned entity, such as making them spark upon uncuffing could cause mispredicts.
-            if (_net.IsServer)
-            {
-                QueueDel(cuffsToRemove);
-                var trash = SpawnAtPosition(cuffsToRemove.Comp.BrokenPrototype, Transform(cuffsToRemove).Coordinates);
-                _hands.PickupOrDrop(user, trash);
-            }
+            QueueDel(cuffsToRemove);
+            var trash = PredictedSpawnAtPosition(cuffsToRemove.Comp.BrokenPrototype, Transform(cuffsToRemove).Coordinates);
+            _hands.PickupOrDrop(user, trash);
         }
         else
         {
@@ -809,7 +805,7 @@ public abstract partial class SharedCuffableSystem : EntitySystem
 
         var shoved = false;
         // if combat mode is on, shove the person.
-        if (_combatMode.IsInCombatMode(user) && target != user && user != null)
+        if (disarm && _combatMode.IsInCombatMode(user) && target != user && user != null)
         {
             var eventArgs = new DisarmedEvent(target, user.Value, 1f);
             RaiseLocalEvent(target, ref eventArgs);
